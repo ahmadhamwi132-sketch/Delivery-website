@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenBite Delivery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --green-primary: #4CAF50;
+            --green-dark: #388E3C;
+            --green-light: #81C784;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #666666;
+            --black: #333333;
+            --red: #f44336;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--black);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--green-primary);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--white);
+            color: var(--green-primary);
+        }
+        
+        .btn-signup {
+            background-color: var(--white);
+            color: var(--green-primary);
+        }
+        
+        .btn-signup:hover {
+            background-color: var(--green-light);
+            color: var(--white);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .order-section {
+            margin: 3rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--green-dark);
+            font-size: 2rem;
+        }
+        
+        .order-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--green-dark);
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .btn-order {
+            background-color: var(--green-primary);
+            color: var(--white);
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-order:hover {
+            background-color: var(--green-dark);
+        }
+        
+        .tracker {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            display: none;
+        }
+        
+        .tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--light-gray);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--green-primary);
+            border-radius: 50%;
+        }
+        
+        .progress-container {
+            margin: 1rem 0 2rem;
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .step {
+            text-align: center;
+        }
+        
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: var(--dark-gray);
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active .step-icon {
+            background-color: var(--green-primary);
+            color: var(--white);
+        }
+        
+        .step-label {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+        
+        .step.active .step-label {
+            color: var(--green-dark);
+            font-weight: 600;
+        }
+        
+        .driver-tracking {
+            background-color: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .driver-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+        
+        .driver-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .driver-info {
+            flex: 1;
+        }
+        
+        .driver-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--green-dark);
+        }
+        
+        .driver-phone {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+        
+        .driver-location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: var(--white);
+            border-radius: 8px;
+            border-left: 4px solid var(--green-primary);
+        }
+        
+        .location-text {
+            font-weight: 600;
+            color: var(--green-dark);
+        }
+        
+        .estimated-time {
+            color: var(--red);
+            font-weight: bold;
+        }
+        
+        .live-map {
+            height: 300px;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            height: 100%;
+            width: 100%;
+        }
+        
+        .map-cell {
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .driver-marker {
+            position: absolute;
+            top: 30%;
+            left: 25%;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--red), #d32f2f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        .destination-marker {
+            position: absolute;
+            bottom: 20%;
+            right: 20%;
+            width: 30px;
+            height: 30px;
+            background: var(--green-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .route-line {
+            position: absolute;
+            top: 30%;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: var(--green-dark);
+            transform: rotate(30deg);
+            transform-origin: left center;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .invoice {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--green-dark);
+        }
+        
+        .invoice-details {
+            margin-bottom: 2rem;
+        }
+        
+        .invoice-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .invoice-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--green-dark);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--green-primary);
+            text-align: right;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            margin: 5% auto;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+        
+        .login-form, .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .rewards {
+            background: linear-gradient(135deg, var(--green-light), var(--green-primary));
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 3rem;
+            display: none;
+        }
+        
+        .rewards h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .rewards-points {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .rewards-benefits {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .benefit {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            min-width: 120px;
+        }
+        
+        .tracking-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-secondary {
+            background-color: var(--light-gray);
+            color: var(--green-dark);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            flex: 1;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--green-light);
+            color: var(--white);
+        }
+        
+        footer {
+            background-color: var(--green-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .progress-steps {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .tracking-buttons {
+                flex-direction: column;
+            }
+            
+            .driver-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>GreenBite</span>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-login" onclick="openLoginModal()">Login</button>
+                    <button class="btn btn-signup" onclick="openSignupModal()">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Local Food Delivery</h1>
+            <p>Order from local restaurants and track your delivery in real-time</p>
+        </div>
+    </section>
+
+    <!-- Rewards Section (for logged in users) -->
+    <div class="container">
+        <div class="rewards" id="rewardsSection">
+            <h3>Your Rewards</h3>
+            <div class="rewards-points">120 Points</div>
+            <div class="rewards-benefits">
+                <div class="benefit">
+                    <div>Free Delivery</div>
+                    <small>at 100 points</small>
+                </div>
+                <div class="benefit">
+                    <div>10% Off</div>
+                    <small>at 200 points</small>
+                </div>
+                <div class="benefit">
+                    <div>Free Meal</div>
+                    <small>at 500 points</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Form Section -->
+    <div class="container">
+        <div class="order-section">
+            <h2 class="section-title">Place Your Order</h2>
+            <div class="order-form">
+                <form id="orderForm" onsubmit="placeOrder(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" rows="3" placeholder="Enter your full delivery address..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="restaurantType">Restaurant Type</label>
+                        <select id="restaurantType" required>
+                            <option value="">Select Restaurant Type</option>
+                            <option value="italian">Italian</option>
+                            <option value="mexican">Mexican</option>
+                            <option value="asian">Asian</option>
+                            <option value="american">American</option>
+                            <option value="mediterranean">Mediterranean</option>
+                            <option value="vegetarian">Vegetarian</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="items">Order Items</label>
+                        <textarea id="items" rows="4" placeholder="Describe what you'd like to order..." required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="payment">Payment Method</label>
+                            <select id="payment" required>
+                                <option value="">Select Payment</option>
+                                <option value="cash">Cash on Delivery</option>
+                                <option value="card">Credit Card</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notes">Special Instructions</label>
+                            <input type="text" id="notes">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-order">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="button" class="btn-order" onclick="login()">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeSignupModal()">&times;</span>
+            <h2>Create Account</h2>
+            <form class="signup-form">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPhone">Phone Number</label>
+                    <input type="tel" id="signupPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <button type="button" class="btn-order" onclick="signup()">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Tracker Section -->
+    <div class="container">
+        <div class="tracker" id="trackerSection">
+            <div class="tracker-header">
+                <h2>Live Order Tracking</h2>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>On the way</span>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-steps">
+                    <div class="step active">
+                        <div class="step-icon">1</div>
+                        <div class="step-label">Order Placed</div>
+                    </div>
+                    <div class="step active">
+                        <div class="step-icon">2</div>
+                        <div class="step-label">Preparing</div>
+                    </div>
+                    <div class="step active">
+                        <div class="step-icon">3</div>
+                        <div class="step-label">Picked Up</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">4</div>
+                        <div class="step-label">Delivered</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="driver-tracking">
+                <div class="driver-header">
+                    <div class="driver-avatar">AD</div>
+                    <div class="driver-info">
+                        <div class="driver-name">Alex Driver</div>
+                        <div class="driver-phone">Phone: +961 70 XXX XXX</div>
+                    </div>
+                </div>
+                
+                <div class="driver-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span class="location-text">Currently at: Downtown Beirut - 2.3 km away</span>
+                    <span class="estimated-time">ETA: 18 minutes</span>
+                </div>
+                
+                <div class="live-map">
+                    <div class="map-grid">
+                        <!-- Map grid for visual effect -->
+                    </div>
+                    <div class="driver-marker">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <div class="destination-marker">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="route-line"></div>
+                </div>
+                
+                <div class="tracking-buttons">
+                    <button class="btn-secondary" onclick="callDriver()">
+                        <i class="fas fa-phone"></i> Call Driver
+                    </button>
+                    <button class="btn-secondary" onclick="showInvoice()">
+                        <i class="fas fa-file-invoice"></i> View Invoice
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div id="invoiceModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeInvoiceModal()">&times;</span>
+            <div class="invoice">
+                <div class="invoice-header">
+                    <h2>GreenBite Delivery</h2>
+                    <p>Invoice #GB-2026-001</p>
+                    <p>Accessible to both customer and driver</p>
+                </div>
+                <div class="invoice-details">
+                    <div class="invoice-row">
+                        <span>Customer:</span>
+                        <span id="invoiceCustomer">John Doe</span>
+                    </div>
+                    <div class="invoice-row">
+                        <span>Phone:</span>
+                        <span id="invoicePhone">+961 76 955 385</span>
+                    </div>
+                    <div class="invoice-row">
+                        <span>Delivery Address:</span>
+                        <span id="invoiceAddress">123 Main St, Beirut</span>
+                    </div>
+                    <div class="invoice-row">
+                        <span>Restaurant Type:</span>
+                        <span id="invoiceRestaurantType">Italian</span>
+                    </div>
+                    <div class="invoice-row">
+                        <span>Order Items:</span>
+                        <span id="invoiceItems">Margherita Pizza, Caesar Salad</span>
+                    </div>
+                    <div class="invoice-row">
+                        <span>Payment Method:</span>
+                        <span id="invoicePayment">Cash on Delivery</span>
+                    </div>
+                    <div class="invoice-row">
+                        <span>Subtotal:</span>
+                        <span>$25.00</span>
+                    </div>
+                    <div class="invoice-row">
+                        <span>Delivery Fee:</span>
+                        <span>$3.00</span>
+                    </div>
+                    <div class="invoice-row invoice-total">
+                        <span>Total Amount:</span>
+                        <span>$28.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 GreenBite Delivery. All rights reserved.</p>
+            <p>All orders are sent to WhatsApp: +961 76 955 385</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simulate user authentication
+        let isLoggedIn = false;
+        let currentOrder = null;
+
+        // Modal functions
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        function openSignupModal() {
+            document.getElementById('signupModal').style.display = 'block';
+        }
+
+        function closeSignupModal() {
+            document.getElementById('signupModal').style.display = 'none';
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('invoiceModal').style.display = 'none';
+        }
+
+        // Authentication functions
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple validation
+            if (email && password) {
+                isLoggedIn = true;
+                alert('Login successful! Welcome back!');
+                document.getElementById('rewardsSection').style.display = 'block';
+                closeLoginModal();
+            }
+        }
+
+        function signup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const phone = document.getElementById('signupPhone').value;
+            const password = document.getElementById('signupPassword').value;
+            
+            if (name && email && phone && password) {
+                isLoggedIn = true;
+                alert('Account created successfully! Welcome to GreenBite!');
+                document.getElementById('rewardsSection').style.display = 'block';
+                closeSignupModal();
+            }
+        }
+
+        // Order placement function
+        function placeOrder(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const restaurantType = document.getElementById('restaurantType').value;
+            const items = document.getElementById('items').value;
+            const payment = document.getElementById('payment').value;
+            
+            // Store order data
+            currentOrder = {
+                name,
+                phone,
+                address,
+                restaurantType,
+                items,
+                payment
+            };
+            
+            // Create WhatsApp message
+            const whatsappNumber = '+96176955385';
+            const message = `New Order from GreenBite App\n\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${address}\nRestaurant Type: ${restaurantType}\nItems: ${items}\nPayment: ${payment}`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            // Simulate sending to WhatsApp
+            alert(`Order placed successfully! In a real application, this would be sent to WhatsApp at +961 76 955 385.\n\nYour order details:\nItems: ${items}\nAddress: ${address}`);
+            
+            // Show tracker
+            document.getElementById('trackerSection').style.display = 'block';
+            
+            // Scroll to tracker
+            document.getElementById('trackerSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showInvoice() {
+            if (currentOrder) {
+                document.getElementById('invoiceCustomer').textContent = currentOrder.name;
+                document.getElementById('invoicePhone').textContent = currentOrder.phone;
+                document.getElementById('invoiceAddress').textContent = currentOrder.address;
+                document.getElementById('invoiceRestaurantType').textContent = 
+                    currentOrder.restaurantType.charAt(0).toUpperCase() + currentOrder.restaurantType.slice(1);
+                document.getElementById('invoiceItems').textContent = currentOrder.items;
+                document.getElementById('invoicePayment').textContent = 
+                    currentOrder.payment === 'cash' ? 'Cash on Delivery' : 'Credit Card';
+                document.getElementById('invoiceModal').style.display = 'block';
+            }
+        }
+
+        function callDriver() {
+            alert('In a real application, this would call the delivery driver.\nDriver phone: +961 70 XXX XXX');
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = ['loginModal', 'signupModal', 'invoiceModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize rewards section if user is logged in
+        // For demo purposes, show rewards after a short delay
+        setTimeout(() => {
+            // Uncomment the next line to show rewards by default for demo
+            // document.getElementById('rewardsSection').style.display = 'block';
+        }, 1000);
+        
+        // Simulate driver movement (for demo purposes)
+        let driverDistance = 2.3;
+        let driverETA = 18;
+        
+        setInterval(() => {
+            if (document.getElementById('trackerSection').style.display === 'block') {
+                if (driverDistance > 0.1) {
+                    driverDistance = Math.max(0.1, driverDistance - 0.1);
+                    driverETA = Math.max(2, driverETA - 1);
+                    
+                    document.querySelector('.location-text').textContent = 
+                        `Currently at: Downtown Beirut - ${driverDistance.toFixed(1)} km away`;
+                    document.querySelector('.estimated-time').textContent = 
+                        `ETA: ${driverETA} minutes`;
+                }
+            }
+        }, 30000); // Update every 30 seconds
+    </script>
+</body>
+</html>
+
